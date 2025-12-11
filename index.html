@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1: linear-gradient(135deg, #ffe6f3, #fff8e8, #e8f4ff);
+  --bg2: radial-gradient(circle at top, #ffe3ee, #ffd2f7, #f3e8ff);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Poppins', sans-serif;
+  background:var(--bg1);
+  padding:20px 10px;
+  overflow-x:hidden;
+}
+
+/* Layout */
+.panel-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  max-width:600px;
+  margin:0 auto;
+}
+
+/* Navigation buttons */
+.sidebar{
+  display:flex;
+  overflow-x:auto;
+  gap:10px;
+  padding-bottom:6px;
+}
+.nav-btn{
+  flex-shrink:0;
+  border:none;
+  background:#ffffffdd;
+  padding:12px 18px;
+  border-radius:16px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.08);
+  cursor:pointer;
+  transition:.25s;
+  min-width:140px;
+}
+.nav-btn.active{
+  background:#ffd9ed;
+  border:1px solid #ff9acb;
+}
+.nav-title{
+  font-size:0.95rem;
+  font-weight:600;
+  color:#ff4f9a;
+}
+
+/* Cards */
+.main{
+  position:relative;
+  width:100%;
+  min-height:420px;
+}
+.card{
+  background:#ffffffcc;
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.06);
+  position:absolute;
+  left:0; right:0;
+  opacity:0;
+  transform:translateY(15px);
+  pointer-events:none;
+  transition:.4s;
+}
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.title1{font-family:'Great Vibes', cursive; color:#ff4f9a; font-size:2rem;}
+.title2{font-family:'Sacramento', cursive; color:#ff82c2; font-size:2.2rem;}
+.text, .text2, ul.text2{
+  margin-top:12px;
+  color:#4e4e4e;
+  line-height:1.55;
+  font-size:1rem;
+}
+.bigheart{font-size:2.3rem; margin-top:18px; animation:beat 4s infinite;}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+/* Next button */
+#nextToHearts{
+  margin-top:18px;
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  background:#ff82c2;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.2s;
+  width:100%;
+}
+#nextToHearts:hover{transform:scale(1.03);}
+
+/* Heart Animation */
+.scene{
+  width:100%;
+  height:380px;
+  position:relative;
+}
+.phone{
+  width:90px;
+  height:160px;
+  background:#fff;
+  border-radius:18px;
+  border:3px solid #ff99c8;
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+.phone-left{left:5%; top:25%;}
+.phone-right{right:5%; top:25%;}
+.screen{
+  width:85%;
+  height:120px;
+  background:#fafafa;
+  border-radius:10px;
+  padding:5px;
+  font-size:0.75rem;
+  color:#555;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.string{
+  position:absolute;
+  top:48%;
+  left:12%;
+  width:76%;
+  height:4px;
+  background:linear-gradient(to right,#ff99c8,#ffb6c1,#ff99c8);
+  border-radius:2px;
+}
+.heart{
+  position:absolute;
+  font-size:1.3rem;
+  top:calc(48% - 10px);
+  animation:moveHeart 4s infinite linear;
+}
+@keyframes moveHeart{
+  0%{left:12%;} 50%{left:78%;} 100%{left:12%;}
+}
+.message{
+  background:#ffb6c1;
+  color:white;
+  padding:4px 8px;
+  border-radius:8px;
+  margin:2px 0;
+  animation:msgAppear 4s infinite;
+  opacity:0;
+}
+@keyframes msgAppear{
+  0%{opacity:0; transform:translateY(10px);}
+  20%{opacity:1; transform:translateY(0);}
+  40%{opacity:1;}
+  60%{opacity:0; transform:translateY(-10px);}
+  100%{opacity:0;}
+}
+.city{
+  position:absolute;
+  top:12%;
+  font-size:0.85rem;
+  font-weight:600;
+  color:#ff4f9a;
+}
+.city-left{left:6%;}
+.city-right{right:6%;}
+
+/* MOBILE FIXES */
+@media (max-width:500px){
+  .title1{font-size:1.7rem;}
+  .title2{font-size:1.9rem;}
+  .nav-btn{min-width:120px;}
+  .scene{height:330px;}
+  .phone{width:80px; height:150px;}
+  .screen{height:110px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="bgm.mp3.mp3" type="audio/mp3">
+</audio>
+
+<script>
+document.addEventListener('click', function(){
+  const audio = document.getElementById('bgMusic');
+  if(audio.paused) audio.play().catch(()=>{});
+}, { once: true });
+</script>
+
+<div class="panel-wrap">
+
+  <!-- Navigation -->
+  <div class="sidebar">
+    <button class="nav-btn active" data-target="page1"><div class="nav-title">Precious Human</div></button>
+    <button class="nav-btn" data-target="page2"><div class="nav-title">My Safe Place</div></button>
+    <button class="nav-btn" data-target="page3"><div class="nav-title">Reasons I Adore You</div></button>
+    <button class="nav-btn" data-target="page4"><div class="nav-title">If You Were Here…</div></button>
+    <button class="nav-btn" data-target="page5"><div class="nav-title">Affirmations</div></button>
+    <button class="nav-btn" data-target="page6"><div class="nav-title">Future Plans</div></button>
+    <button class="nav-btn" data-target="littleThingsCard"><div class="nav-title">Little Things</div></button>
+    <button class="nav-btn" id="toggleTheme"><div class="nav-title">Switch Background</div></button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- Page 1 -->
+    <div class="card show" id="page1">
+      <div class="title1">My Precious Human ✨</div>
+      <div class="nick1">my sunshine • my moonbeam • my tiny star • my favourite soul</div>
+      <p class="text">
+        You are my quiet miracle,<br>
+        the calm in every storm.<br>
+        A gentle soul, a shining light,<br>
+        my heart feels safe and warm.<br><br>
+        No treasure glows as bright as you,<br>
+        no love could feel so true.<br>
+        Forever my precious human,<br>
+        my world begins with you.<br>
+      </p>
+      <div class="bigheart">💗</div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="card hidden" id="page2">
+      <div class="title2">My Safe Place 💗</div>
+      <div class="nick2">my angel • my tiny miracle • my softest comfort</div>
+      <p class="text2">
+        Though miles may lie between us,<br>
+        your love wraps me like a warm embrace.<br>
+        In your heart, I find my home,<br>
+        my safe place, my quiet space.
+      </p>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="card hidden" id="page3">
+      <div class="title2">Reasons I Adore You 💛</div>
+      <div class="nick2">sunshine • tiny star • soft soul</div>
+      <ul class="text2" style="list-style:none; padding:0; line-height:1.7;">
+        <li>• Your Heart – You loves deeply, cares endlessly, and makes everyone around you feel cherished.</li>
+        <li>• Your Smile – Just one look lights up my day and melts all my worries away.</li>
+        <li>• Your Strength – You faces life with courage, grace, and a spirit that inspires me.</li>
+        <li>• Your Uniqueness – Every little quirk, every word, every laugh makes you irreplaceably.</li>
+        <li>• You’re mine to adore.</li>
+      </ul>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="card hidden" id="page4">
+      <div class="title2">If You Were Here… 🌙</div>
+      <div class="nick2">• my love • my calm • my comfort person</div>
+      <p class="text2">
+        If you were here,<br>
+        the world would feel so near.<br>
+        Your laughter in the air,<br>
+        your warmth everywhere.<br><br>
+        Every moment, soft and bright,<br>
+        turns the dark into light.<br>
+        If you were here, my love,<br>
+        life would fit like a glove.
+      </p>
+    </div>
+
+    <!-- Page 5 -->
+    <div class="card hidden" id="page5">
+      <div class="title2">Little Affirmations ✨</div>
+      <div class="nick2">soft heart • brave soul • gentle wonder</div>
+      <ul class="text2" style="list-style:none; padding:0; line-height:1.7;">
+        <li>• You are my everything, perfect just as you are.</li>
+        <li>• Your heart, your soul, your love, they make my world brighter every day.</li>
+        <li>• You deserve endless joy, and I’ll spend my life trying to give it to you.</li>
+        <li>• I believe in you, in us, and in the magic you bring into my life.</li>
+      </ul>
+    </div>
+
+    <!-- Page 6 -->
+    <div class="card hidden" id="page6">
+      <div class="title2">Future Plans With You 💫</div>
+      <div class="nick2">my partner-in-chaos • my comfort buddy</div>
+      <ul class="text2" style="list-style:none; padding:0; line-height:1.7;">
+        <li>• Chasing Dreams Hand in Hand – Building a life where our hopes and hearts grow together.</li>
+        <li>• Moments That Last Forever – Laughing, loving, and creating memories that feel like magic.</li>
+        <li>• Love That Deepens Every Day – Growing closer, understanding each other more, and never letting go.</li>
+        <li>• Shared World of Joy – A future filled with warmth, comfort, and endless happiness, just us.</li>
+      </ul>
+    </div>
+
+    <!-- Little Things Card -->
+    <div class="card hidden" id="littleThingsCard">
+      <div class="title1">A Few Little Things About You ✨</div>
+      <p class="text">
+        • Your Smile Lights Up My World – Even in the darkest moments, your smile brings warmth and peace to my heart.<br>
+        • A Heart of Pure Gold – You cares deeply, loves selflessly, and makes everyone around you feel special.<br>
+        • My Inspiration and Strength – Your courage, kindness, and grace make me want to be better every single day.<br>
+        • The Goddess of My Heart – You are my everything, my peace, my joy, and the reason I believe in love.
+      </p>
+      <button id="nextToHearts">Next 💗</button>
+    </div>
+
+    <!-- Hearts Page -->
+    <div class="card hidden" id="heartsPage">
+      <div class="scene">
+        <div class="phone phone-left">
+          <div class="screen">
+            <div class="message">Hey! 🌸</div>
+            <div class="message">How are you? 💖</div>
+          </div>
+        </div>
+        <div class="city city-left">Hyderabad</div>
+
+        <div class="phone phone-right">
+          <div class="screen">
+            <div class="message">Hi! 😍</div>
+            <div class="message">Miss you! 💌</div>
+          </div>
+        </div>
+        <div class="city city-right">Punjab</div>
+
+        <div class="string"></div>
+        <div class="heart">💗</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.nav-btn');
+buttons.forEach(b => b.addEventListener('click', ()=>{
+  buttons.forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const target = b.dataset.target;
+  if(target){
+    document.querySelectorAll('.card').forEach(c=>{
+      c.classList.remove('show'); c.classList.add('hidden');
+    });
+    document.getElementById(target).classList.remove('hidden');
+    document.getElementById(target).classList.add('show');
+  }
+}));
+
+document.getElementById('nextToHearts').addEventListener('click', ()=>{
+  document.getElementById('littleThingsCard').classList.add('hidden');
+  document.getElementById('heartsPage').classList.remove('hidden');
+  document.getElementById('heartsPage').classList.add('show');
+});
+
+// Theme toggle
+const toggle = document.getElementById('toggleTheme');
+toggle.addEventListener('click', ()=>{
+  const current = getComputedStyle(document.documentElement).getPropertyValue('--bg1');
+  if(current.includes('#ffe6f3')){
+    document.documentElement.style.setProperty('--bg1', 'var(--bg2)');
+  } else {
+    document.documentElement.style.setProperty('--bg1', 'linear-gradient(135deg, #ffe6f3, #fff8e8, #e8f4ff)');
+  }
+});
+</script>
+
+</body>
+</html>
